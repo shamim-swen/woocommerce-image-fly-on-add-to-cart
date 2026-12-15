@@ -30,16 +30,19 @@
         // ----------------------------------------
         // Instance 2: Single Product Page
         // Modified selector to match the related products section on your website
+		// 1. the active slide of the main gallery (slider started)
+        // 2. the first gallery image (one image / slider not started)
         // ----------------------------------------
-        const singleImg = document.querySelector('.flex-active-slide a img')
-            ? '.flex-active-slide a img'
-            : '.woocommerce-product-gallery__image a img';
+        
 
         new ms_woo_pd_image_fly({
             miniCartSelector:  '.woocommerce-mini-cart',
             addToCartButton:   '.single-product .single_add_to_cart_button',
             productContainer:  '.single-product .product',
-            productImage:      singleImg,
+            productImage:      [
+                '.woocommerce-product-gallery .flex-viewport .flex-active-slide a img',
+                '.woocommerce-product-gallery__image a img'
+            ],
             animationDuration: 1000,
             animationEasing:   'ease-in-out',
             enableShakeEffect: true,
