@@ -80,15 +80,15 @@ based on your gallery layout.
 </p>
 
 <pre>
-const singleImg = document.querySelector('.flex-active-slide a img')
-    ? '.flex-active-slide a img'
-    : '.woocommerce-product-gallery__image a img';
 
 new ms_woo_pd_image_fly({
     miniCartSelector:  '.woocommerce-mini-cart',
     addToCartButton:   '.single-product .single_add_to_cart_button',
     productContainer:  '.single-product .product',
-    productImage:      singleImg,
+    productImage:      [
+                '.woocommerce-product-gallery .flex-viewport .flex-active-slide a img',
+                '.woocommerce-product-gallery__image a img'
+            ],
     animationDuration: 1000,
     animationEasing:   'ease-in-out',
     enableShakeEffect: true,
